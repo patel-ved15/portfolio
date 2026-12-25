@@ -1194,6 +1194,81 @@ body.modal-open{ overflow:hidden; }
   }
 }
 
+/* ---------- Phone layout: compact lists, image-first projects ---------- */
+@media (max-width:760px){
+  /* project rows: small thumbnail beside the title instead of a full-width image */
+  .work-link{
+    grid-template-columns:26px minmax(0,1fr) 92px;
+    grid-template-areas:"num copy thumb";
+    align-items:center;
+    gap:12px;
+    padding:16px 12px;
+  }
+  .work-num{ padding-top:0; align-self:start; margin-top:3px; }
+  .work-thumb{ margin-top:0; max-height:none; width:92px; aspect-ratio:4/3; }
+  .work-meta{ margin-bottom:6px; }
+  .work-title{ font-size:1.1rem; line-height:1.25; margin:0; }
+
+  /* project page: cover image first, no duplicated details */
+  .prose{ display:flex; flex-direction:column; }
+  .prose > .figure{ order:-1; margin-bottom:1.6rem; }
+  .figure .frame{ padding:10px; }
+  .figure img{ max-height:none; }
+  .facts .fact:nth-child(1),
+  .facts .fact:nth-child(3){ display:none; }
+  .facts .fact:nth-child(2){ border-top:0; padding-top:14px; }
+  .facts{ grid-template-columns:1fr; margin-bottom:28px; }
+  .detail-aside{ display:none; }
+  .detail-grid{ display:block; }
+
+  /* readable small labels (desktop keeps the finer type) */
+  .mini-label, .hero-contacts > span, .hero-portrait figcaption, .stat .lbl,
+  .section-index, .tag, .work-meta, .filter, .timeline-date, .lead-org,
+  .lead-date, .ledger-action, .course-group h3, .letter-from, .letter-meta,
+  .masthead-meta, .back-link, .fact .k, .panel h3, .prevnext .lbl,
+  .footer h4, .footer-bottom, .modal-sub, .modal .note, .btn{ font-size:.68rem; }
+  .badge{ font-size:.62rem; }
+
+  /* category filters: one swipeable row instead of four wrapped rows */
+  .filters{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    margin:0 -22px 26px;
+    padding:0 22px 4px;
+    scroll-padding:0 22px;
+  }
+  .filters::-webkit-scrollbar{ display:none; }
+  .filter{ flex:0 0 auto; white-space:nowrap; }
+  .figure figcaption{ font-size:.72rem; line-height:1.55; }
+}
+
+@media (max-width:380px){
+  .filters{ margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scroll-padding:0 16px; }
+}
+
+/* ---------- Phone hero: portrait beside the name ---------- */
+@media (max-width:760px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:20px;
+    row-gap:0;
+  }
+  .hero-grid > div{ display:contents; }
+  .hero-grid > div > *{ grid-column:1 / -1; }
+  .hero-grid > div > h1{ grid-column:1; grid-row:2; align-self:center; margin-bottom:0; }
+  .hero-portrait{
+    grid-column:2; grid-row:2;
+    align-self:center;
+    width:clamp(96px, 28vw, 132px);
+    max-width:none;
+  }
+  .hero-portrait img{ box-shadow:6px 6px 0 0 rgba(229,162,121,.22); }
+  .hero-portrait figcaption{ display:none; }
+  .hero-lead{ margin-top:26px; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
