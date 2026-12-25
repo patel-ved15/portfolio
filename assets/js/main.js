@@ -347,7 +347,13 @@
       html += '<p class="modal-copy">' + esc(item.summary) + "</p>";
     }
 
-    if (hasFile && isPdf) {
+    if (hasFile && isPdf && item.preview && item.preview.length) {
+      /* Page images rendered from the PDF: no browser viewer chrome. */
+      html += item.preview.map(function (src, i) {
+        return '<div class="modal-figure"><img src="' + esc(src) + '" alt="' + esc(item.title) +
+          (item.preview.length > 1 ? " \u2014 page " + (i + 1) : "") + '" decoding="async"></div>';
+      }).join("");
+    } else if (hasFile && isPdf) {
       html += '<iframe class="pdf-frame" src="' + esc(item.file) + '#view=FitH" title="' + esc(item.title) + '"></iframe>';
     } else if (isImage) {
       html += '<div class="modal-figure"><img src="' + esc(item.file) + '" alt="' + esc(item.title) + '"></div>';

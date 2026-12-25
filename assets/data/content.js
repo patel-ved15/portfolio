@@ -378,6 +378,7 @@ window.CONTENT = {
       skills: ["MATLAB"],
       credentialUrl: null,
       file: "assets/docs/certs/matlab-onramp.pdf",
+      preview: ["assets/img/certs/matlab-onramp-page.webp"],
       thumbnail: "assets/img/certs/matlab-onramp-thumb.webp"
     },
     {
@@ -393,6 +394,7 @@ window.CONTENT = {
       relationship: "Summer internship supervisor",
       visibility: "public",
       file: "assets/docs/lors/lor-drdo.pdf",
+      preview: ["assets/img/lors/lor-drdo-page.webp"],
       thumbnail: "assets/img/lors/lor-drdo-thumb.webp"
     },
     {
