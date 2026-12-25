@@ -60,7 +60,7 @@ window.CONTENT = {
     ],
     stats: [
       { num: "8.49", label: "CGPA", sub: "B.E. Mechanical, BITS Pilani" },
-      { num: "8", label: "Engineering projects", sub: "CFD · UAV · rover systems" },
+      { num: "11", label: "Engineering projects", sub: "CFD · FEA · UAV · robotics" },
       { num: "3", label: "Certificates", sub: "DRDO · MathWorks · CFD++" }
     ],
     coursework: [
@@ -137,6 +137,23 @@ window.CONTENT = {
       tech: ["MATLAB", "Finite difference method", "SIMPLE", "QUICK"],
       cover: "assets/img/projects/cfd-solver.webp",
       coverCaption: "Solver output for a two-dimensional incompressible flow benchmark case."
+    },
+    {
+      id: "piston-fea",
+      title: "Transient Thermo-Mechanical FEA of a Diesel Piston",
+      domain: "FEA / Thermal Systems",
+      categories: ["FEA & Thermal Systems", "Mechanical Design"],
+      summary: "A six-body ANSYS piston assembly driven by a crank-angle-resolved diesel cycle, used to compare four piston alloys node by node.",
+      description: [
+        "The project assessed which piston alloy survives a real diesel cycle. Four materials were compared: Al 7075-T6, Al 2618-T61, Al 4032-T6 and Ti-6Al-4V. Instead of the uniform crown temperature and static pressure used in a published baseline study, the model used a six-body assembly (piston, gudgeon pin, three rings and cylinder liner) loaded by a full 720° cycle of a 1500 rpm turbocharged diesel genset engine.",
+        "The cycle loads were generated from a single-zone Wiebe combustion model with the Woschni heat-transfer correlation (86 × 100 mm bore and stroke, compression ratio 17, 1.8 bar boost). It gives a 121 bar peak pressure at 12.5° aTDC and a cycle-averaged gas-side film coefficient of 369 W/m²K at 919 °C. Oil and coolant convection, and thermal contact conductances for the ring–liner, pin–bore, ring–groove and skirt–liner interfaces, were applied from oil-film estimates.",
+        "For each alloy, the analysis ran a steady thermal case, a 300 s warm-up transient and a two-cycle firing transient. Eighteen quasi-static structural steps followed, each combining gas pressure, crank-angle inertia and the imported temperature field. Pin–bore contact was frictional, with the hot running clearance recomputed from each alloy's expansion coefficient. Temperature-dependent yield strength was then checked at every node to give a local safety factor, along with a Goodman fatigue check between the firing and gas-exchange load steps.",
+        "The aluminium bowls ran at 293–307 °C, and the titanium bowl at 541 °C because of its far lower conductivity. The firing temperature swing was only about ±6 °C, confined to a 1.1 mm skin. Thermal stress dominated: 116–191 MPa in the aluminium bowls before any gas load, with firing adding a further 83–87 MPa. Since aluminium keeps only 8–9 % of its room-temperature yield near 300 °C, 23.5–36.7 % of each aluminium piston fell below a safety factor of 1. Ti-6Al-4V passed everywhere, but 23 % of it ran above its usual service temperature and it is 1.6 times denser.",
+        "The models were verified by hand calculations (1-D crown conduction, heat split and thermal stress, within 8 % of the FE results) and by warm-up/steady agreement to 0.03 °C. The recommendation was Al 2618-T61 with an oil-cooled gallery and a crown thermal-barrier coating, with elastic-plastic analysis and pin-boss mesh convergence as next steps."
+      ],
+      tech: ["ANSYS Mechanical", "Transient thermal", "Contact FEA", "Wiebe / Woschni cycle model", "Goodman fatigue"],
+      cover: "assets/img/projects/piston-fea.webp",
+      coverCaption: "Steady temperature field of the Al 2618-T61 piston (°C): the crown reaches 298 °C while the skirt stays near 107 °C."
     },
     {
       id: "rc-f22",
@@ -224,6 +241,23 @@ window.CONTENT = {
       coverCaption: "Placeholder artwork for the 5-DOF robotic arm joints. Replace with a project photo."
     },
     {
+      id: "nn-kinematics",
+      title: "Neural-Network Forward Kinematics for a Robotic Arm",
+      domain: "Robotics / Machine Learning",
+      categories: ["Robotics & Control"],
+      summary: "A MATLAB neural network trained as the forward-kinematic model of a servo arm, then used to plan paths that the real arm drew.",
+      description: [
+        "The project replaced the analytical forward kinematics of a three-joint desktop robotic arm (ST3215 bus servos) with a trained neural network. The network was then used as the arm's kinematic model to plan and execute drawing trajectories. It was carried out as a team hands-on project for the AI for Robotics course.",
+        "The arm was first modelled with Denavit–Hartenberg transforms, including servo-to-DH angle offsets, encoder conversions and joint-limit checks. A training region was defined as a joint-space box covering one elbow branch, with a safety filter keeping the elbow and tip above the table. Sampling it at a 2.81° grid produced 34,320 training poses, plus a separate 5,000-point off-grid test set.",
+        "Fully connected networks with [20 10] and [30 20] hidden layers (tansig hidden, linear output) were trained in MATLAB with Levenberg–Marquardt and a 70/15/15 split. The selected [30 20] network has 803 parameters and a per-axis RMS error of about 0.003 mm on its held-out test set. Along the planned letter M, it matches the DH model to within 0.01 mm.",
+        "For motion planning, the trained weights were evaluated by hand. Their Jacobian was derived through the layers by the chain rule, and damped Newton (Levenberg–Marquardt) iterations on the network found the joint angles for each target point. This was used to plan a 100 × 100 mm letter M in a vertical plane and an infinity symbol on a plane tilted 60°, both checked against closed-form inverse kinematics and the joint limits.",
+        "The trajectories were run on the physical arm through Python scripts that commanded the servos and logged their encoders. Mapping the logged encoder readings back through the kinematic model put the tip within about 3–4 mm of the target on average across the two drawings, with peaks of about 12 mm."
+      ],
+      tech: ["MATLAB", "Deep Learning Toolbox", "DH kinematics", "Python", "ST3215 servos"],
+      cover: "assets/img/projects/nn-kinematics.webp",
+      coverCaption: "Training region of 34,320 joint-space samples and the letter-M path traced by the arm."
+    },
+    {
       id: "quick-simple",
       title: "QUICK and SIMPLE Scheme Implementation",
       domain: "CFD / Numerical Methods",
@@ -237,8 +271,25 @@ window.CONTENT = {
         "The work developed a deeper understanding of numerical accuracy, stability, discretisation errors and the computational considerations involved in solving incompressible flow problems."
       ],
       tech: ["MATLAB", "Numerical methods", "CFD"],
-      cover: "assets/img/projects/quick-simple.svg",
-      coverCaption: "Placeholder artwork for the QUICK and SIMPLE implementation. Replace with a project photo."
+      cover: "assets/img/projects/quick-simple.webp",
+      coverCaption: "Lid-driven cavity streamlines at Re = 1000 from the SIMPLE solver: central differencing (left) against first-order upwind (right)."
+    },
+    {
+      id: "turbo-intercooler",
+      title: "High-Altitude Turbocharging and Intercooler Design",
+      domain: "Thermal Systems / Powertrain",
+      categories: ["FEA & Thermal Systems"],
+      summary: "A MATLAB engine model that sizes the charge-air cooler a Cummins QSB4.5 diesel needs to keep 90 % of its torque at 3,500 m.",
+      description: [
+        "The project designed the turbocharging and intercooling system needed for a Cummins QSB4.5 diesel engine (4.5 L inline-four, Holset turbocharger) to operate at up to 3,500 m elevation. At that altitude, thinner air forces higher boost ratios and sharply raises compressor discharge temperature, so the hotter, lighter charge reduces torque. The design targets were at least 90 % of sea-level full-load torque from 1,000 to 2,200 rpm, a compressor pressure ratio of no more than 3.5 and an intake manifold temperature of no more than 60 °C.",
+        "A thermodynamic model of the engine was built in MATLAB. It combined a standard-atmosphere model, compressor discharge temperature from isentropic efficiency, intercooler effectiveness and pressure drop, and speed-dependent volumetric efficiency. Fuelling was fitted to the OEM fuel map, with a smoke-limited air–fuel ratio and an ECU thermal derate above 60 °C manifold temperature, and the resulting torque was calculated across the speed range.",
+        "At 3,500 m and a pressure ratio of 2.95, running without an intercooler gave a manifold temperature of about 150 °C and only about 52 % torque retention. The stock charge-air cooler (effectiveness 0.75) reached about 88 %, just short of the target. An upgraded cooler with effectiveness 0.85 and a pressure drop of up to 10 kPa gave about 91 % torque retention at a manifold temperature of about 24 °C, a 36 °C margin below the limit.",
+        "Feasibility envelopes of effectiveness against core pressure drop were mapped at 1,000, 1,500 and 2,200 rpm. The upgraded cooler sat well inside the feasible region at all three speeds, and the required compressor pressure ratios of about 2.4–3.0 left a margin of 0.5–1.1 below the 3.5 limit.",
+        "This was a three-member team project for the Engines, Motors and Mobility course. Ved's contribution covered the configuration comparison and debugging of the MATLAB model, and preparing the presentation."
+      ],
+      tech: ["MATLAB", "Engine thermodynamics", "Turbocharger matching", "Heat-exchanger sizing"],
+      cover: "assets/img/projects/turbo-intercooler.webp",
+      coverCaption: "Full-load torque at 3,500 m, intake-manifold temperature margin and torque retention against altitude for each cooler configuration."
     }
   ],
 
